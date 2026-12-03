@@ -2,19 +2,31 @@ package app;
 
 import data_access.FileJournalDataAccessObject;
 import data_access.FilePhotoStorage;
+import data_access.GeoapifyMapService;
+import data_access.HtmlJournalExporter;
+import interface_adapter.export_journal.ExportJournalController;
+import interface_adapter.export_journal.ExportJournalPresenter;
+import interface_adapter.export_journal.ExportJournalViewModel;
+import interface_adapter.search_location.SearchLocationController;
+import interface_adapter.search_location.SearchLocationPresenter;
 import interface_adapter.write_journal_entry.WriteJournalEntryController;
 import interface_adapter.write_journal_entry.WriteJournalEntryPresenter;
 import interface_adapter.write_journal_entry.WriteJournalEntryViewModel;
+import use_case.export_journal.ExportJournalInteractor;
+import use_case.search_location.SearchLocationInteractor;
 import use_case.write_journal_entry.WriteJournalEntryInteractor;
+import view.ExportJournalView;
 import view.WriteJournalEntryView;
 
 import javax.swing.JFrame;
+import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import java.awt.BorderLayout;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
 /**
- * Starts the app. For now it only shows the journal entry view; other use cases' views get wired in here
+ * Starts the app. For now it only shows the journal views; other use cases' views get wired in here
  * (or in an AppBuilder) as they are written.
  */
 public class Main {
@@ -40,11 +52,28 @@ public class Main {
         WriteJournalEntryInteractor interactor =
                 new WriteJournalEntryInteractor(journalDataAccess, photoStorage, presenter);
         WriteJournalEntryController controller = new WriteJournalEntryController(interactor);
-        WriteJournalEntryView view = new WriteJournalEntryView(viewModel, controller);
+
+        // The Location field lives in the journal view, so the search presenter updates the same view model.
+        GeoapifyMapService mapService = new GeoapifyMapService(ApiKeys.get(ApiKeys.GEOAPIFY));
+        SearchLocationController searchLocationController = new SearchLocationController(
+                new SearchLocationInteractor(mapService, new SearchLocationPresenter(viewModel)));
+        WriteJournalEntryView view = new WriteJournalEntryView(viewModel, controller, searchLocationController);
+
+        // Export reads the same journal storage, so it sees entries saved in this session.
+        ExportJournalViewModel exportViewModel = new ExportJournalViewModel();
+        exportViewModel.getState().setTripId(DEMO_TRIP_ID);
+        ExportJournalInteractor exportInteractor = new ExportJournalInteractor(
+                journalDataAccess, new HtmlJournalExporter(), new ExportJournalPresenter(exportViewModel));
+        ExportJournalView exportView =
+                new ExportJournalView(exportViewModel, new ExportJournalController(exportInteractor));
+
+        JPanel content = new JPanel(new BorderLayout());
+        content.add(view, BorderLayout.CENTER);
+        content.add(exportView, BorderLayout.SOUTH);
 
         JFrame frame = new JFrame("Travel Planner & Journal");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setContentPane(view);
+        frame.setContentPane(content);
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
