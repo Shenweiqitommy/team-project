@@ -58,6 +58,15 @@ public class JournalView extends JPanel implements PropertyChangeListener {
     private final JButton exportButton = new JButton("Export Journal");
     private final JLabel statusLabel = new JLabel(" ");
 
+    /**
+     * Builds the screen.
+     *
+     * @param writeController runs the write use case
+     * @param searchController runs the search use case
+     * @param exportController runs the export use case
+     * @param viewModel the view model this screen shows
+     * @param userIdSupplier gives the signed-in user's ID
+     */
     public JournalView(
             WriteJournalEntryController writeController,
             SearchLocationController searchController,
@@ -90,7 +99,11 @@ public class JournalView extends JPanel implements PropertyChangeListener {
         updateView();
     }
 
-    // Opens the journal for a trip, starting from an empty entry.
+    /**
+     * Opens the journal for a trip, starting from an empty entry.
+     *
+     * @param tripId the new trip ID
+     */
     public void setTripId(String tripId) {
         this.tripId = tripId;
 
@@ -101,12 +114,22 @@ public class JournalView extends JPanel implements PropertyChangeListener {
         updateView();
     }
 
-    // Opens the journal for a trip on today's date, or on the trip's first day if today is outside it.
+    /**
+     * Opens the journal for a trip on today's date, or on the trip's first day
+     * if today is outside the trip.
+     *
+     * @param trip the trip to open
+     */
     public void openTrip(Trip trip) {
         setTripId(trip.getTripId());
         setDate(trip.dateDuringTrip(LocalDate.now()));
     }
 
+    /**
+     * Sets the date.
+     *
+     * @param date the new date
+     */
     public void setDate(LocalDate date) {
         dateSpinner.setValue(Date.from(
                 date.atStartOfDay(ZoneId.systemDefault()).toInstant()));

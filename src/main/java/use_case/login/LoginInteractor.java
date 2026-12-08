@@ -3,12 +3,24 @@ package use_case.login;
 
 import entity.User;
 
+/**
+ * Interactor for the Log In use case: checks a username and password and signs
+ * the user in. It checks the input, applies the rules, and reports the result
+ * through the output boundary.
+ */
 public class LoginInteractor implements LoginInputBoundary {
 
     private final LoginDataAccessInterface userDataAccess;
     private final LoginOutputBoundary loginPresenter;
     private final LoginPasswordVerifier passwordVerifier;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param userDataAccess the user data access
+     * @param loginPresenter the login presenter
+     * @param passwordVerifier the password verifier
+     */
     public LoginInteractor(
             LoginDataAccessInterface userDataAccess,
             LoginOutputBoundary loginPresenter,

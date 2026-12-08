@@ -76,6 +76,14 @@ public final class RoamlyStyle {
         return header;
     }
 
+    /**
+     * Wraps a screen with a back button above it.
+     *
+     * @param content the screen
+     * @param backLabel the back button's text
+     * @param goBack called when the back button is clicked
+     * @return the wrapped screen
+     */
     public static JPanel page(JComponent content, String backLabel, Runnable goBack) {
         JButton back = new JButton(backLabel);
         back.addActionListener(event -> goBack.run());

@@ -9,17 +9,35 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Interactor for the View Saved Trips use case: lists the user's trips, split
+ * into upcoming and past trips. It checks the input, applies the rules, and
+ * reports the result through the output boundary.
+ */
 public class ViewSavedTripsInteractor implements ViewSavedTripsInputBoundary {
   private final TripGateway tripGateway;
   private final ViewSavedTripsOutputBoundary presenter;
   private final Clock clock;
 
+  /**
+   * Creates the interactor with the gateways and presenter it uses.
+   *
+   * @param tripGateway stores or fetches trip data
+   * @param presenter receives the result
+   */
   public ViewSavedTripsInteractor(
       TripGateway tripGateway,
       ViewSavedTripsOutputBoundary presenter) {
     this(tripGateway, presenter, Clock.systemDefaultZone());
   }
 
+  /**
+   * Creates the interactor with the gateways and presenter it uses.
+   *
+   * @param tripGateway stores or fetches trip data
+   * @param presenter receives the result
+   * @param clock the clock
+   */
   public ViewSavedTripsInteractor(
       TripGateway tripGateway,
       ViewSavedTripsOutputBoundary presenter,

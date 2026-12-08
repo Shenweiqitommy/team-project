@@ -5,12 +5,24 @@ import entity.Trip;
 import use_case.packing_checklist.PackingGateway;
 import use_case.trip_management.TripGateway;
 
+/**
+ * Interactor for the Track Packing Progress use case: marks a packing item as
+ * packed or not packed and reports the trip's progress. It checks the input,
+ * applies the rules, and reports the result through the output boundary.
+ */
 public class TogglePackingStatusInteractor
     implements TogglePackingStatusInputBoundary{
   private final PackingGateway packingGateway;
   private final TripGateway tripGateway;
   private final TogglePackingStatusOutputBoundary presenter;
 
+  /**
+   * Creates the interactor with the gateways and presenter it uses.
+   *
+   * @param packingGateway stores or fetches packing data
+   * @param tripGateway stores or fetches trip data
+   * @param presenter receives the result
+   */
   public TogglePackingStatusInteractor(
       PackingGateway packingGateway,
       TripGateway tripGateway,

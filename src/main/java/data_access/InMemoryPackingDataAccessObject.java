@@ -8,6 +8,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Keeps packing items in memory instead of a file. Used in tests.
+ */
 public class InMemoryPackingDataAccessObject
         implements PackingGateway {
 

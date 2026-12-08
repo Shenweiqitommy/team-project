@@ -4,10 +4,19 @@ package interface_adapter.login;
 import use_case.login.LoginOutputBoundary;
 import use_case.login.LoginOutputData;
 
+/**
+ * Presenter for the Log In use case. Copies the result or error into the view
+ * model so the screen can update.
+ */
 public class LoginPresenter implements LoginOutputBoundary {
 
     private final LoginViewModel loginViewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param loginViewModel the login view model
+     */
     public LoginPresenter(LoginViewModel loginViewModel) {
         this.loginViewModel = loginViewModel;
     }

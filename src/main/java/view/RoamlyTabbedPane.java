@@ -11,13 +11,16 @@ import java.awt.Rectangle;
 
 /**
  * Tabs drawn in Roamly's style: rounded purple pills with no borders or focus outline.
- * Used for the My Trips screen's "Manage Trips" and "History & Memories" tabs.
+ * Used for the My Trips screen's "Manage Trips" and "History &amp; Memories" tabs.
  */
 public class RoamlyTabbedPane extends JTabbedPane {
 
     private static final Color SELECTED = new Color(105, 91, 190);
     private static final Color UNSELECTED = new Color(236, 232, 250);
 
+    /**
+     * Creates a roamly tabbed pane.
+     */
     public RoamlyTabbedPane() {
         setFont(new Font("SansSerif", Font.BOLD, 16));
         setFocusable(false);

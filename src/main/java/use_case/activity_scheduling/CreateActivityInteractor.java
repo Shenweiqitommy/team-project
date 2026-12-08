@@ -7,6 +7,11 @@ import use_case.trip_management.TripGateway;
 import java.time.LocalDate;
 import java.util.UUID;
 
+/**
+ * Interactor for the Create Activity use case: adds an activity to a trip, on a
+ * date within the trip. It checks the input, applies the rules, and reports the
+ * result through the output boundary.
+ */
 public class CreateActivityInteractor
         implements CreateActivityInputBoundary {
 
@@ -14,6 +19,13 @@ public class CreateActivityInteractor
     private final TripGateway tripGateway;
     private final CreateActivityOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param activityGateway stores or fetches activity data
+     * @param tripGateway stores or fetches trip data
+     * @param presenter receives the result
+     */
     public CreateActivityInteractor(
             ActivityGateway activityGateway,
             TripGateway tripGateway,

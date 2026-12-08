@@ -4,6 +4,11 @@ import entity.PackingItem;
 import entity.Trip;
 import use_case.trip_management.TripGateway;
 
+/**
+ * Interactor for the Delete Packing Item use case: removes an item from a
+ * trip's packing checklist. It checks the input, applies the rules, and reports
+ * the result through the output boundary.
+ */
 public class DeletePackingItemInteractor
         implements DeletePackingItemInputBoundary {
 
@@ -11,6 +16,13 @@ public class DeletePackingItemInteractor
     private final TripGateway tripGateway;
     private final DeletePackingItemOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param packingGateway stores or fetches packing data
+     * @param tripGateway stores or fetches trip data
+     * @param presenter receives the result
+     */
     public DeletePackingItemInteractor(
             PackingGateway packingGateway,
             TripGateway tripGateway,

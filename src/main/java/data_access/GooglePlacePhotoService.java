@@ -13,11 +13,20 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
+/**
+ * Downloads place photos from the Google Places API so the recommendations
+ * screen can show them.
+ */
 public class GooglePlacePhotoService {
 
     private final String apiKey;
     private final HttpClient client;
 
+    /**
+     * Creates a photo service that uses the given key.
+     *
+     * @param apiKey the Google Places API key
+     */
     public GooglePlacePhotoService(String apiKey) {
         if (apiKey == null || apiKey.trim().isEmpty()) {
             throw new IllegalArgumentException(
@@ -31,6 +40,14 @@ public class GooglePlacePhotoService {
                 .build();
     }
 
+    /**
+     * Downloads a place photo at the given size.
+     *
+     * @param photoName the photo name Google Places gave
+     * @param width the largest width wanted, in pixels
+     * @param height the largest height wanted, in pixels
+     * @return the photo, or null if it could not be loaded
+     */
     public ImageIcon loadPhoto(
             String photoName, int width, int height) {
 

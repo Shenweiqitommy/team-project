@@ -20,6 +20,14 @@ public class ExportJournalInteractor
     private final JournalExporter exporter;
     private final ExportJournalOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param journalGateway stores or fetches journal data
+     * @param tripGateway stores or fetches trip data
+     * @param exporter the exporter
+     * @param presenter receives the result
+     */
     public ExportJournalInteractor(
             JournalGateway journalGateway,
             TripGateway tripGateway,

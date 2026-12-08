@@ -26,6 +26,14 @@ public class WriteJournalEntryInteractor
     private final PhotoStorage photoStorage;
     private final WriteJournalEntryOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param journalGateway stores or fetches journal data
+     * @param tripGateway stores or fetches trip data
+     * @param photoStorage the photo storage
+     * @param presenter receives the result
+     */
     public WriteJournalEntryInteractor(
             JournalGateway journalGateway,
             TripGateway tripGateway,

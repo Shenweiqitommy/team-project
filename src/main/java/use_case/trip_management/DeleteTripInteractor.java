@@ -9,6 +9,11 @@ import use_case.packing_checklist.PackingGateway;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Interactor for the Delete Trip use case: deletes a trip together with its
+ * packing items and activities. It checks the input, applies the rules, and
+ * reports the result through the output boundary.
+ */
 public class DeleteTripInteractor
         implements DeleteTripInputBoundary {
 
@@ -17,7 +22,12 @@ public class DeleteTripInteractor
     private final PackingGateway packingGateway;
     private final ActivityGateway activityGateway;
 
-    // Compatibility with the original US1.
+    /**
+     * Compatibility with the original US1.
+     *
+     * @param tripGateway stores or fetches trip data
+     * @param presenter receives the result
+     */
     public DeleteTripInteractor(
             TripGateway tripGateway,
             DeleteTripOutputBoundary presenter) {
@@ -25,7 +35,13 @@ public class DeleteTripInteractor
         this(tripGateway, presenter, null, null);
     }
 
-    // Compatibility with US2.
+    /**
+     * Compatibility with US2.
+     *
+     * @param tripGateway stores or fetches trip data
+     * @param presenter receives the result
+     * @param packingGateway stores or fetches packing data
+     */
     public DeleteTripInteractor(
             TripGateway tripGateway,
             DeleteTripOutputBoundary presenter,
@@ -34,7 +50,14 @@ public class DeleteTripInteractor
         this(tripGateway, presenter, packingGateway, null);
     }
 
-    // US4: Trip, Packing and Activity integration.
+    /**
+     * US4: Trip, Packing and Activity integration.
+     *
+     * @param tripGateway stores or fetches trip data
+     * @param presenter receives the result
+     * @param packingGateway stores or fetches packing data
+     * @param activityGateway stores or fetches activity data
+     */
     public DeleteTripInteractor(
             TripGateway tripGateway,
             DeleteTripOutputBoundary presenter,

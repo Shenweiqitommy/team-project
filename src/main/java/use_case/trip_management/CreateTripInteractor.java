@@ -4,11 +4,22 @@ import entity.Trip;
 
 import java.util.UUID;
 
+/**
+ * Interactor for the Create Trip use case: creates a trip with a destination
+ * and start and end dates. It checks the input, applies the rules, and reports
+ * the result through the output boundary.
+ */
 public class CreateTripInteractor implements CreateTripInputBoundary {
 
     private final TripGateway tripGateway;
     private final CreateTripOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param tripGateway stores or fetches trip data
+     * @param presenter receives the result
+     */
     public CreateTripInteractor(
             TripGateway tripGateway,
             CreateTripOutputBoundary presenter) {

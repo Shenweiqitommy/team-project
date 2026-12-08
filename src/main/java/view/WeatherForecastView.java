@@ -10,6 +10,9 @@ import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 import java.util.List;
 
+/**
+ * Screen that shows a 7-day forecast for a city.
+ */
 public class WeatherForecastView extends JPanel
         implements PropertyChangeListener {
 
@@ -36,6 +39,12 @@ public class WeatherForecastView extends JPanel
     private final JLabel todayTemperature = new JLabel(" ");
     private final JLabel todayIcon = new JLabel("");
 
+    /**
+     * Builds the screen.
+     *
+     * @param controller runs this screen's use case
+     * @param viewModel the view model this screen shows
+     */
     public WeatherForecastView(
             WeatherForecastController controller,
             WeatherForecastViewModel viewModel) {

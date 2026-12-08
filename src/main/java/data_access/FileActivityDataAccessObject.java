@@ -18,12 +18,22 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Saves activities to a JSON file. Implements {@link
+ * use_case.activity_scheduling.ActivityGateway}.
+ */
 public class FileActivityDataAccessObject
         implements ActivityGateway {
 
     private final Path filePath;
     private final Map<String, Activity> activities = new HashMap<>();
 
+    /**
+     * Creates the data access object and loads anything already saved in the
+     * file.
+     *
+     * @param filePath the JSON file to read and write
+     */
     public FileActivityDataAccessObject(Path filePath) {
         if (filePath == null) {
             throw new IllegalArgumentException(

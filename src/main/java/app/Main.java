@@ -9,6 +9,11 @@ import java.nio.file.Paths;
  */
 public class Main {
 
+    /**
+     * Opens the Roamly window.
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() ->
                 new AppBuilder(Paths.get("data"))

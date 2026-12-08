@@ -10,6 +10,10 @@ import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Base64;
 
+/**
+ * Hashes passwords with a random salt and checks a password against a stored
+ * hash. Used by register and login.
+ */
 public class PasswordHasher implements
         LoginPasswordVerifier, RegisterPasswordHasher {
 

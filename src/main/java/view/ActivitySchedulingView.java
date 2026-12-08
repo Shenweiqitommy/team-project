@@ -36,6 +36,17 @@ public class ActivitySchedulingView extends JPanel
     private final JPanel activitiesPanel = new JPanel();
     private final JLabel statusLabel = new JLabel(" ");
 
+    /**
+     * Builds the screen.
+     *
+     * @param createController runs the create use case
+     * @param getController runs the get use case
+     * @param updateController runs the update use case
+     * @param deleteController runs the delete use case
+     * @param viewModel the view model this screen shows
+     * @param userIdSupplier gives the signed-in user's ID
+     * @param initialTripId the trip to show first, or null
+     */
     public ActivitySchedulingView(
             CreateActivityController createController,
             GetActivitiesController getController,
@@ -207,6 +218,11 @@ public class ActivitySchedulingView extends JPanel
         }
     }
 
+    /**
+     * Sets what happens when the user opens recommendations.
+     *
+     * @param openRecommendations what to run
+     */
     public void setOpenRecommendations(
             Runnable openRecommendations) {
         this.openRecommendations =
@@ -223,6 +239,11 @@ public class ActivitySchedulingView extends JPanel
         setTripId(trip == null ? null : trip.getTripId());
     }
 
+    /**
+     * Sets the trip ID.
+     *
+     * @param tripId the new trip ID
+     */
     public void setTripId(String tripId) {
         if (trip != null && !trip.getTripId().equals(tripId)) {
             trip = null;
@@ -245,6 +266,9 @@ public class ActivitySchedulingView extends JPanel
         }
     }
 
+    /**
+     * Reloads the current trip's activities.
+     */
     public void refreshActivities() {
         if (!hasValidContext()) {
             return;

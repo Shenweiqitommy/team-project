@@ -5,6 +5,10 @@ import use_case.journal.WriteJournalEntryOutputData;
 
 import java.time.format.DateTimeFormatter;
 
+/**
+ * Presenter for the Write Daily Journal Entry use case. Copies the result or
+ * error into the view model so the screen can update.
+ */
 public class WriteJournalEntryPresenter
         implements WriteJournalEntryOutputBoundary {
 
@@ -13,6 +17,11 @@ public class WriteJournalEntryPresenter
 
     private final JournalViewModel viewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param viewModel the view model to update
+     */
     public WriteJournalEntryPresenter(JournalViewModel viewModel) {
         this.viewModel = viewModel;
     }

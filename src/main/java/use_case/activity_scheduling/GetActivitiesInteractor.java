@@ -7,6 +7,11 @@ import use_case.trip_management.TripGateway;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Interactor for the Get Activities use case: loads the activities scheduled
+ * for a trip. It checks the input, applies the rules, and reports the result
+ * through the output boundary.
+ */
 public class GetActivitiesInteractor
         implements GetActivitiesInputBoundary {
 
@@ -14,6 +19,13 @@ public class GetActivitiesInteractor
     private final TripGateway tripGateway;
     private final GetActivitiesOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param activityGateway stores or fetches activity data
+     * @param tripGateway stores or fetches trip data
+     * @param presenter receives the result
+     */
     public GetActivitiesInteractor(
             ActivityGateway activityGateway,
             TripGateway tripGateway,

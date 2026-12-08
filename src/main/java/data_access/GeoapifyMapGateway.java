@@ -32,7 +32,11 @@ public class GeoapifyMapGateway implements MapGateway {
     private final HttpClient httpClient =
             HttpClient.newBuilder().connectTimeout(TIMEOUT).build();
 
-    // apiKey may be null; searches then fail with a message saying so.
+    /**
+     * apiKey may be null; searches then fail with a message saying so.
+     *
+     * @param apiKey the API key
+     */
     public GeoapifyMapGateway(String apiKey) {
         this(apiKey, GEOCODE_URL, STATIC_MAP_URL);
     }

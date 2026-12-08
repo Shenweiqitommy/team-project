@@ -9,6 +9,9 @@ import java.awt.*;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 
+/**
+ * Screen for converting an amount in Canadian dollars to another currency.
+ */
 public class CurrencyConversionView extends JPanel implements PropertyChangeListener {
 
     private final CurrencyConversionController controller;
@@ -29,6 +32,12 @@ public class CurrencyConversionView extends JPanel implements PropertyChangeList
     private final JLabel exchangeRateLabel = new JLabel(" ");
     private final JLabel errorLabel = new JLabel(" ");
 
+    /**
+     * Builds the screen.
+     *
+     * @param controller runs this screen's use case
+     * @param viewModel the view model this screen shows
+     */
     public CurrencyConversionView(CurrencyConversionController controller,
                                   CurrencyConversionViewModel viewModel) {
         this.controller = controller;

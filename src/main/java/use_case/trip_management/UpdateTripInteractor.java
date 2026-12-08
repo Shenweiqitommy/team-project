@@ -2,12 +2,23 @@ package use_case.trip_management;
 
 import entity.Trip;
 
+/**
+ * Interactor for the Update Trip use case: changes a trip's destination or
+ * dates. It checks the input, applies the rules, and reports the result through
+ * the output boundary.
+ */
 public class UpdateTripInteractor
         implements UpdateTripInputBoundary {
 
     private final TripGateway tripGateway;
     private final UpdateTripOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param tripGateway stores or fetches trip data
+     * @param presenter receives the result
+     */
     public UpdateTripInteractor(
             TripGateway tripGateway,
             UpdateTripOutputBoundary presenter) {

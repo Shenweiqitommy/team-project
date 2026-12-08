@@ -8,11 +8,20 @@ import use_case.weather_forecast.WeatherForecastDay;
 import use_case.weather_forecast.WeatherForecastOutputBoundary;
 import use_case.weather_forecast.WeatherForecastOutputData;
 
+/**
+ * Presenter for the Weather Forecast use case. Copies the result or error into
+ * the view model so the screen can update.
+ */
 public class WeatherForecastPresenter
         implements WeatherForecastOutputBoundary {
 
     private final WeatherForecastViewModel viewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param viewModel the view model to update
+     */
     public WeatherForecastPresenter(
             WeatherForecastViewModel viewModel) {
         this.viewModel = viewModel;

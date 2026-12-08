@@ -4,6 +4,11 @@ import entity.Activity;
 import entity.Trip;
 import use_case.trip_management.TripGateway;
 
+/**
+ * Interactor for the Delete Activity use case: removes an activity from a trip.
+ * It checks the input, applies the rules, and reports the result through the
+ * output boundary.
+ */
 public class DeleteActivityInteractor
         implements DeleteActivityInputBoundary {
 
@@ -11,6 +16,13 @@ public class DeleteActivityInteractor
     private final TripGateway tripGateway;
     private final DeleteActivityOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param activityGateway stores or fetches activity data
+     * @param tripGateway stores or fetches trip data
+     * @param presenter receives the result
+     */
     public DeleteActivityInteractor(
             ActivityGateway activityGateway,
             TripGateway tripGateway,
