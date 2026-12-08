@@ -161,6 +161,9 @@ public class AppBuilder {
     private static final String BACK_TO_HOME = "Back to Home";
     private static final String BACK_TO_MY_TRIPS = "Back to My Trips";
 
+    /** Shared free Geoapify key, used when GEOAPIFY_API_KEY is not set. */
+    private static final String SHARED_GEOAPIFY_KEY = "33fa48d8c8db402888f31a98b10c9f1a";
+
     private final CardLayout cardLayout = new CardLayout();
     private final JPanel cards = new JPanel(cardLayout);
     private final List<String> screenNames = new ArrayList<>();
@@ -492,10 +495,9 @@ public class AppBuilder {
                         new FilePhotoStorage(dataDirectory.resolve("photos")),
                         new WriteJournalEntryPresenter(journalViewModel)));
 
-        // Works without a key; a location search then shows an error.
         SearchLocationController searchController = new SearchLocationController(
                 new SearchLocationInteractor(
-                        new GeoapifyMapGateway(System.getenv("GEOAPIFY_API_KEY")),
+                        new GeoapifyMapGateway(geoapifyKey()),
                         new SearchLocationPresenter(journalViewModel)));
 
         ExportJournalController exportController = new ExportJournalController(
@@ -747,6 +749,11 @@ public class AppBuilder {
         tripTabs.setSelectedComponent(myTripsView);
         myTripsView.refreshTrips();
         show(MY_TRIPS);
+    }
+
+    private static String geoapifyKey() {
+        String key = System.getenv("GEOAPIFY_API_KEY");
+        return key == null || key.isBlank() ? SHARED_GEOAPIFY_KEY : key;
     }
 
     private static void requireAdded(Object part, String method) {
