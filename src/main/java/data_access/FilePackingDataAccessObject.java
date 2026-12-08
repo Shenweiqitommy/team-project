@@ -15,11 +15,21 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Saves packing items to a JSON file. Implements {@link
+ * use_case.packing_checklist.PackingGateway}.
+ */
 public class FilePackingDataAccessObject implements PackingGateway {
 
     private final Path filePath;
     private final Map<String, PackingItem> items = new HashMap<>();
 
+    /**
+     * Creates the data access object and loads anything already saved in the
+     * file.
+     *
+     * @param filePath the JSON file to read and write
+     */
     public FilePackingDataAccessObject(Path filePath) {
         if (filePath == null) {
             throw new IllegalArgumentException("File path is required.");

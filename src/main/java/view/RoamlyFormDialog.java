@@ -6,6 +6,9 @@ import java.awt.*;
 import java.util.Objects;
 import java.util.function.Supplier;
 
+/**
+ * A pop-up form in Roamly's style, with a label above each field.
+ */
 public final class RoamlyFormDialog {
 
     private static final Color PURPLE = new Color(105, 91, 190);
@@ -17,6 +20,17 @@ public final class RoamlyFormDialog {
     private RoamlyFormDialog() {
     }
 
+    /**
+     * Shows the form and waits for the user to submit or cancel.
+     *
+     * @param parent the component to centre the dialog on
+     * @param title the heading
+     * @param subtitle the line under the heading
+     * @param submitText the submit button's text
+     * @param labels one label per field
+     * @param fields the input fields, in order
+     * @return true if the user submitted
+     */
     public static boolean show(
             Component parent,
             String title,
@@ -29,6 +43,20 @@ public final class RoamlyFormDialog {
                 labels, fields, () -> null);
     }
 
+    /**
+     * Shows the form and waits until the user cancels or submits values that
+     * pass the validator.
+     *
+     * @param parent the component to centre the dialog on
+     * @param title the heading
+     * @param subtitle the line under the heading
+     * @param submitText the submit button's text
+     * @param labels one label per field
+     * @param fields the input fields, in order
+     * @param validator returns an error message to show, or null if the values
+     *     are fine
+     * @return true if the user submitted
+     */
     public static boolean show(
             Component parent,
             String title,

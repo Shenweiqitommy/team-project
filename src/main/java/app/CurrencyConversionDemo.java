@@ -13,8 +13,16 @@ import view.CurrencyConversionView;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
+/**
+ * Opens only the currency converter, for trying the feature on its own.
+ */
 public class CurrencyConversionDemo {
 
+    /**
+     * Opens the currency conversion demo window.
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
 

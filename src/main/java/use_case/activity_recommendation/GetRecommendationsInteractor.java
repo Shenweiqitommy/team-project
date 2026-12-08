@@ -8,6 +8,11 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Interactor for the Get Activity Recommendations use case: suggests things to
+ * do at a trip's destination using Google Places. It checks the input, applies
+ * the rules, and reports the result through the output boundary.
+ */
 public class GetRecommendationsInteractor
         implements GetRecommendationsInputBoundary {
 
@@ -15,6 +20,13 @@ public class GetRecommendationsInteractor
     private final PlacesGateway placesGateway;
     private final GetRecommendationsOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param tripGateway stores or fetches trip data
+     * @param placesGateway stores or fetches places data
+     * @param presenter receives the result
+     */
     public GetRecommendationsInteractor(
             TripGateway tripGateway,
             PlacesGateway placesGateway,

@@ -5,12 +5,24 @@ import entity.User;
 import java.io.UncheckedIOException;
 import java.util.UUID;
 
+/**
+ * Interactor for the Register use case: creates a new account and stores a
+ * salted hash of the password. It checks the input, applies the rules, and
+ * reports the result through the output boundary.
+ */
 public class RegisterInteractor implements RegisterInputBoundary {
 
     private final RegisterDataAccessInterface userDataAccess;
     private final RegisterOutputBoundary registerPresenter;
     private final RegisterPasswordHasher passwordHasher;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param userDataAccess the user data access
+     * @param registerPresenter the register presenter
+     * @param passwordHasher the password hasher
+     */
     public RegisterInteractor(
             RegisterDataAccessInterface userDataAccess,
             RegisterOutputBoundary registerPresenter,

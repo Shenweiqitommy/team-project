@@ -197,6 +197,11 @@ public class AppBuilder {
     // so its Back button returns to the right place.
     private boolean journalOpenedFromHub;
 
+    /**
+     * Creates a builder that saves app data in the given folder.
+     *
+     * @param dataDirectory where the JSON files and photos are kept
+     */
     public AppBuilder(Path dataDirectory) {
         this.dataDirectory = dataDirectory;
         this.userGateway = new FileUserDataAccessObject(
@@ -215,6 +220,11 @@ public class AppBuilder {
     // Accounts: register, log in (Andrew)
     // ------------------------------------------------------------------
 
+    /**
+     * Adds the sign in and create account screens.
+     *
+     * @return this builder
+     */
     public AppBuilder addLoginAndRegister() {
         PasswordHasher passwordHasher = new PasswordHasher();
 
@@ -253,6 +263,11 @@ public class AppBuilder {
     // Trips: create, list, edit, delete (Tommy)
     // ------------------------------------------------------------------
 
+    /**
+     * Adds the create trip and My Trips screens.
+     *
+     * @return this builder
+     */
     public AppBuilder addTripManagement() {
         CreateTripViewModel createTripViewModel = new CreateTripViewModel();
         CreateTripController createTripController = new CreateTripController(
@@ -326,6 +341,12 @@ public class AppBuilder {
     // Packing checklist (Tommy) and packing progress (Miki)
     // ------------------------------------------------------------------
 
+    /**
+     * Adds the packing checklist screen. Call {@link #addTripManagement()}
+     * first.
+     *
+     * @return this builder
+     */
     public AppBuilder addPackingChecklist() {
         requireAdded(myTripsView, "addTripManagement");
 
@@ -380,6 +401,12 @@ public class AppBuilder {
     // Activity scheduling (Tommy)
     // ------------------------------------------------------------------
 
+    /**
+     * Adds the activity scheduling screen. Call {@link #addTripManagement()}
+     * first.
+     *
+     * @return this builder
+     */
     public AppBuilder addActivityScheduling() {
         requireAdded(myTripsView, "addTripManagement");
 
@@ -427,6 +454,12 @@ public class AppBuilder {
     // Activity recommendations from Google Places (Tommy)
     // ------------------------------------------------------------------
 
+    /**
+     * Adds the recommendations screen. Call {@link #addActivityScheduling()}
+     * first. Reads the GOOGLE_PLACES_API_KEY environment variable.
+     *
+     * @return this builder
+     */
     public AppBuilder addActivityRecommendations() {
         requireAdded(activitySchedulingView, "addActivityScheduling");
 
@@ -484,6 +517,12 @@ public class AppBuilder {
     // Travel journal: write entries, tag locations, export (Jeff)
     // ------------------------------------------------------------------
 
+    /**
+     * Adds the Travel Journal and journal screens. Call {@link
+     * #addTripManagement()} first.
+     *
+     * @return this builder
+     */
     public AppBuilder addJournal() {
         requireAdded(myTripsView, "addTripManagement");
 
@@ -560,6 +599,12 @@ public class AppBuilder {
     // Saved trips and memories (Miki)
     // ------------------------------------------------------------------
 
+    /**
+     * Adds the History &amp; Memories tab and the trip memories screen. Call {@link
+     * #addTripManagement()} first.
+     *
+     * @return this builder
+     */
     public AppBuilder addSavedTripsAndMemories() {
         requireAdded(tripTabs, "addTripManagement");
 
@@ -616,6 +661,11 @@ public class AppBuilder {
     // Currency conversion (Miki)
     // ------------------------------------------------------------------
 
+    /**
+     * Adds the currency converter screen.
+     *
+     * @return this builder
+     */
     public AppBuilder addCurrencyConversion() {
         CurrencyConversionViewModel viewModel = new CurrencyConversionViewModel();
         CurrencyConversionController controller = new CurrencyConversionController(
@@ -632,6 +682,11 @@ public class AppBuilder {
     // Weather forecast (Miki)
     // ------------------------------------------------------------------
 
+    /**
+     * Adds the weather forecast screen.
+     *
+     * @return this builder
+     */
     public AppBuilder addWeatherForecast() {
         WeatherForecastViewModel viewModel = new WeatherForecastViewModel();
         WeatherForecastController controller = new WeatherForecastController(
@@ -648,6 +703,13 @@ public class AppBuilder {
     // Dashboard and logout (Andrew)
     // ------------------------------------------------------------------
 
+    /**
+     * Adds the home screen. Add it last, since it links to the other screens.
+     * Needs {@link #addLoginAndRegister()}, {@link #addTripManagement()} and
+     * {@link #addJournal()}.
+     *
+     * @return this builder
+     */
     public AppBuilder addDashboard() {
         requireAdded(loginViewModel, "addLoginAndRegister");
         requireAdded(journalHubView, "addJournal");
@@ -699,6 +761,11 @@ public class AppBuilder {
         return cards;
     }
 
+    /**
+     * Puts the screens in a window that starts on the sign in screen.
+     *
+     * @return the Roamly window, not yet visible
+     */
     public JFrame build() {
         JFrame frame = new JFrame("Roamly - Travel Planner & Journal");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

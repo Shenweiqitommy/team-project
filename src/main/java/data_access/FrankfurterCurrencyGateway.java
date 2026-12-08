@@ -10,11 +10,18 @@ import java.time.Duration;
 import org.json.JSONObject;
 import use_case.currency_conversion.CurrencyConversionGateway;
 
+/**
+ * Gets exchange rates from the Frankfurter web API. Adapter for {@link
+ * use_case.currency_conversion.CurrencyConversionGateway}.
+ */
 public class FrankfurterCurrencyGateway
         implements CurrencyConversionGateway {
 
     private final String rateUrl;
 
+    /**
+     * Creates a gateway that calls the public Frankfurter API.
+     */
     public FrankfurterCurrencyGateway() {
         this("https://api.frankfurter.dev/v2/rate");
     }

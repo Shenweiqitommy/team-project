@@ -6,6 +6,11 @@ import use_case.trip_management.TripGateway;
 
 import java.time.LocalDate;
 
+/**
+ * Interactor for the Update Activity use case: changes an activity that is
+ * already scheduled. It checks the input, applies the rules, and reports the
+ * result through the output boundary.
+ */
 public class UpdateActivityInteractor
         implements UpdateActivityInputBoundary {
 
@@ -13,6 +18,13 @@ public class UpdateActivityInteractor
     private final TripGateway tripGateway;
     private final UpdateActivityOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param activityGateway stores or fetches activity data
+     * @param tripGateway stores or fetches trip data
+     * @param presenter receives the result
+     */
     public UpdateActivityInteractor(
             ActivityGateway activityGateway,
             TripGateway tripGateway,

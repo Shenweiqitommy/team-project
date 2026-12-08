@@ -12,8 +12,17 @@ import view.CreateTripView;
 
 import javax.swing.*;
 
+/**
+ * Opens only the create trip screen, using in-memory storage, for trying the
+ * feature on its own.
+ */
 public class CreateTripDemo {
 
+    /**
+     * Opens the create trip demo window.
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {

@@ -15,11 +15,21 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Saves trips to a JSON file. Implements {@link
+ * use_case.trip_management.TripGateway}.
+ */
 public class FileTripDataAccessObject implements TripGateway {
 
     private final Path filePath;
     private final Map<String, Trip> trips = new HashMap<>();
 
+    /**
+     * Creates the data access object and loads anything already saved in the
+     * file.
+     *
+     * @param filePath the JSON file to read and write
+     */
     public FileTripDataAccessObject(Path filePath) {
         this.filePath = filePath;
         load();

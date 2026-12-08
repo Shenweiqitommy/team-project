@@ -25,6 +25,12 @@ public class FileUserDataAccessObject
     private final Path jsonFile;
     private final Map<String, User> users = new LinkedHashMap<>();
 
+    /**
+     * Creates the data access object and loads anything already saved in the
+     * file.
+     *
+     * @param jsonFile the JSON file to read and write
+     */
     public FileUserDataAccessObject(Path jsonFile) {
         this.jsonFile = jsonFile;
 

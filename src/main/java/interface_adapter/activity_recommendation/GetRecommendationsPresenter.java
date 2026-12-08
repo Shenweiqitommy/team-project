@@ -5,11 +5,20 @@ import use_case.activity_recommendation.GetRecommendationsOutputData;
 
 import java.util.Collections;
 
+/**
+ * Presenter for the Get Activity Recommendations use case. Copies the result or
+ * error into the view model so the screen can update.
+ */
 public class GetRecommendationsPresenter
         implements GetRecommendationsOutputBoundary {
 
     private final ActivityRecommendationsViewModel viewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param viewModel the view model to update
+     */
     public GetRecommendationsPresenter(
             ActivityRecommendationsViewModel viewModel) {
 

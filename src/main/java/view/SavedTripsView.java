@@ -14,6 +14,10 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
+/**
+ * History &amp; Memories tab: the user's trips split into upcoming and past, each
+ * with a button to open its memories.
+ */
 public class SavedTripsView extends JPanel
     implements PropertyChangeListener {
 
@@ -31,6 +35,13 @@ public class SavedTripsView extends JPanel
   private boolean showingPast = true;
   private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("MMM d, yyyy");
 
+  /**
+   * Builds the screen.
+   *
+   * @param controller runs this screen's use case
+   * @param viewModel the view model this screen shows
+   * @param userIdSupplier gives the signed-in user's ID
+   */
   public SavedTripsView(
       ViewSavedTripsController controller,
       ViewSavedTripsViewModel viewModel,
@@ -114,12 +125,19 @@ public class SavedTripsView extends JPanel
     add(statusLabel, BorderLayout.SOUTH);
   }
 
-  // Will connect to Trip Overview / Memory Gallery later.
+  /**
+   * Sets what happens when the user opens a trip.
+   *
+   * @param callback called with the trip to open
+   */
   public void setOpenTripDetails(
       Consumer<Trip> callback) {
     this.openTripDetails = java.util.Objects.requireNonNull(callback);
   }
 
+  /**
+   * Reloads the user's upcoming and past trips.
+   */
   public void refreshTrips() {
     String userId = userIdSupplier.get();
 

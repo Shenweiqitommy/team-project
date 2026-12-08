@@ -14,11 +14,19 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.function.Supplier;
 
+/**
+ * Opens only the packing checklist screen, for trying the feature on its own.
+ */
 public class PackingChecklistDemo {
 
     private static final String DEMO_USER = "demo-user-001";
     private static final String DEMO_TRIP = "demo-trip-packing";
 
+    /**
+     * Opens the packing checklist demo window.
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {

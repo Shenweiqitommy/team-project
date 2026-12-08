@@ -12,6 +12,10 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
+/**
+ * Travel Journal screen that lists the user's trips so they can open a trip's
+ * journal.
+ */
 public class JournalHubView extends JPanel {
 
   private static final Color PURPLE = new Color(105, 91, 190);
@@ -26,6 +30,12 @@ public class JournalHubView extends JPanel {
   private final DateTimeFormatter dateFormat =
       DateTimeFormatter.ofPattern("MMM d, yyyy");
 
+  /**
+   * Builds the screen.
+   *
+   * @param tripsSupplier gives the user's trips
+   * @param openJournal opens the journal screen
+   */
   public JournalHubView(
       Supplier<List<Trip>> tripsSupplier,
       Consumer<Trip> openJournal) {
@@ -66,6 +76,9 @@ public class JournalHubView extends JPanel {
     add(scrollPane, BorderLayout.CENTER);
   }
 
+  /**
+   * Reloads the list of the user's trips.
+   */
   public void refreshTrips() {
     content.removeAll();
 

@@ -6,11 +6,21 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Result of the Get Activity Recommendations use case, passed from the
+ * interactor to the presenter.
+ */
 public class GetRecommendationsOutputData {
 
     private final String destination;
     private final List<RecommendedActivity> recommendations;
 
+    /**
+     * Creates the output data.
+     *
+     * @param destination where the trip goes
+     * @param recommendations the recommendations
+     */
     public GetRecommendationsOutputData(
             String destination,
             List<RecommendedActivity> recommendations) {
@@ -22,10 +32,20 @@ public class GetRecommendationsOutputData {
                         new ArrayList<>(recommendations));
     }
 
+    /**
+     * Returns the destination.
+     *
+     * @return the destination
+     */
     public String getDestination() {
         return destination;
     }
 
+    /**
+     * Returns the recommendations.
+     *
+     * @return the recommendations
+     */
     public List<RecommendedActivity> getRecommendations() {
         return recommendations;
     }

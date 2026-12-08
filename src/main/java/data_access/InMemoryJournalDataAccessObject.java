@@ -9,6 +9,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Keeps journal entries in memory instead of a file. Used in tests.
+ */
 public class InMemoryJournalDataAccessObject implements JournalGateway {
 
     private final Map<String, JournalEntry> entries = new HashMap<>();

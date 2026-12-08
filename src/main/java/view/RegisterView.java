@@ -10,6 +10,9 @@ import java.awt.*;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 
+/**
+ * Create account screen.
+ */
 public class RegisterView extends JPanel
         implements PropertyChangeListener {
 
@@ -27,6 +30,13 @@ public class RegisterView extends JPanel
     private final RegisterViewModel registerViewModel;
     private final Runnable openLogin;
 
+    /**
+     * Builds the screen.
+     *
+     * @param registerController runs the register use case
+     * @param registerViewModel the register view model
+     * @param openLogin opens the login screen
+     */
     public RegisterView(RegisterController registerController,
                         RegisterViewModel registerViewModel,
                         Runnable openLogin) {
@@ -171,6 +181,9 @@ public class RegisterView extends JPanel
         repeatPasswordField.setText("");
     }
 
+    /**
+     * Empties every field on the form.
+     */
     public void clearFields() {
         usernameField.setText("");
         passwordField.setText("");

@@ -6,6 +6,11 @@ import use_case.trip_management.TripGateway;
 
 import java.util.List;
 
+/**
+ * Interactor for the Get Packing Items use case: loads a trip's packing
+ * checklist. It checks the input, applies the rules, and reports the result
+ * through the output boundary.
+ */
 public class GetPackingItemsInteractor
         implements GetPackingItemsInputBoundary {
 
@@ -13,6 +18,13 @@ public class GetPackingItemsInteractor
     private final TripGateway tripGateway;
     private final GetPackingItemsOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param packingGateway stores or fetches packing data
+     * @param tripGateway stores or fetches trip data
+     * @param presenter receives the result
+     */
     public GetPackingItemsInteractor(
             PackingGateway packingGateway,
             TripGateway tripGateway,

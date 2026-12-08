@@ -10,6 +10,9 @@ import java.awt.*;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
 
+/**
+ * Sign in screen.
+ */
 public class LoginView extends JPanel
         implements PropertyChangeListener {
 
@@ -24,6 +27,13 @@ public class LoginView extends JPanel
     private final LoginController loginController;
     private final LoginViewModel loginViewModel;
 
+    /**
+     * Builds the screen.
+     *
+     * @param loginController runs the login use case
+     * @param loginViewModel the login view model
+     * @param openRegister opens the register screen
+     */
     public LoginView(LoginController loginController,
                      LoginViewModel loginViewModel,
                      Runnable openRegister) {
@@ -141,6 +151,9 @@ public class LoginView extends JPanel
         passwordField.setText("");
     }
 
+    /**
+     * Empties the username and password fields.
+     */
     public void clearFields() {
         usernameField.setText("");
         passwordField.setText("");

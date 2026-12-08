@@ -15,6 +15,9 @@ import java.util.Date;
 import java.util.Objects;
 import java.util.function.Supplier;
 
+/**
+ * Screen with the form for creating a new trip.
+ */
 public class CreateTripView extends JPanel
         implements PropertyChangeListener {
 
@@ -49,6 +52,13 @@ public class CreateTripView extends JPanel
     // Prevent duplicate navigation or duplicate submissions.
     private boolean creatingTrip = false;
 
+    /**
+     * Builds the screen.
+     *
+     * @param controller runs this screen's use case
+     * @param viewModel the view model this screen shows
+     * @param userIdSupplier gives the signed-in user's ID
+     */
     public CreateTripView(
             CreateTripController controller,
             CreateTripViewModel viewModel,
@@ -145,7 +155,11 @@ public class CreateTripView extends JPanel
         createButton.addActionListener(e -> createTrip());
     }
 
-    // Main.java provides navigation to My Trips.
+    /**
+     * Main.java provides navigation to My Trips.
+     *
+     * @param openMyTrips what to run
+     */
     public void setOpenMyTrips(Runnable openMyTrips) {
         this.openMyTrips =
                 Objects.requireNonNull(openMyTrips);

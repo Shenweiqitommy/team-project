@@ -11,8 +11,16 @@ import java.awt.*;
 import java.nio.file.Path;
 import java.util.function.Supplier;
 
+/**
+ * Opens only the trip management screens, for trying the feature on its own.
+ */
 public class TripManagementDemo {
 
+    /**
+     * Opens the trip management demo window.
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {

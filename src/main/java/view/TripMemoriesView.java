@@ -17,6 +17,9 @@ import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+/**
+ * Screen that shows one trip's journal entries and photos.
+ */
 public class TripMemoriesView extends JPanel
     implements PropertyChangeListener{
   private static final Color PURPLE = new Color(105, 91, 190);
@@ -30,6 +33,11 @@ public class TripMemoriesView extends JPanel
   private final DateTimeFormatter formatter =
       DateTimeFormatter.ofPattern("MMM d, yyyy");
 
+  /**
+   * Builds the screen.
+   *
+   * @param viewModel the view model this screen shows
+   */
   public TripMemoriesView(
       ViewTripMemoriesViewModel viewModel) {
 
@@ -62,6 +70,11 @@ public class TripMemoriesView extends JPanel
     add(scrollPane, BorderLayout.CENTER);
   }
 
+  /**
+   * Sets what happens when the user clicks back.
+   *
+   * @param goBack what to run
+   */
   public void setGoBack(Runnable goBack) {
     this.goBack = java.util.Objects.requireNonNull(goBack);
   }

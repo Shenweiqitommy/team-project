@@ -4,10 +4,19 @@ package interface_adapter.register;
 import use_case.register.RegisterOutputBoundary;
 import use_case.register.RegisterOutputData;
 
+/**
+ * Presenter for the Register use case. Copies the result or error into the view
+ * model so the screen can update.
+ */
 public class RegisterPresenter implements RegisterOutputBoundary {
 
     private final RegisterViewModel registerViewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param registerViewModel the register view model
+     */
     public RegisterPresenter(RegisterViewModel registerViewModel) {
         this.registerViewModel = registerViewModel;
     }

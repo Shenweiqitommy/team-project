@@ -5,11 +5,20 @@ import use_case.packing_checklist.GetPackingItemsOutputData;
 
 import java.util.Collections;
 
+/**
+ * Presenter for the Get Packing Items use case. Copies the result or error into
+ * the view model so the screen can update.
+ */
 public class GetPackingItemsPresenter
         implements GetPackingItemsOutputBoundary {
 
     private final PackingChecklistViewModel viewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param viewModel the view model to update
+     */
     public GetPackingItemsPresenter(
             PackingChecklistViewModel viewModel) {
         this.viewModel = viewModel;

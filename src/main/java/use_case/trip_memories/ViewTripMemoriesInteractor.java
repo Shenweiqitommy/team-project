@@ -7,11 +7,23 @@ import use_case.trip_management.TripGateway;
 import java.util.List;
 
 
+/**
+ * Interactor for the View Trip Memories use case: shows the journal entries and
+ * photos saved for one trip. It checks the input, applies the rules, and
+ * reports the result through the output boundary.
+ */
 public class ViewTripMemoriesInteractor implements ViewTripMemoriesInputBoundary{
   private final TripGateway tripGateway;
   private final TripMemoriesGateway memoriesGateway;
   private final ViewTripMemoriesOutputBoundary presenter;
 
+  /**
+   * Creates the interactor with the gateways and presenter it uses.
+   *
+   * @param tripGateway stores or fetches trip data
+   * @param memoriesGateway stores or fetches memories data
+   * @param presenter receives the result
+   */
   public ViewTripMemoriesInteractor(
       TripGateway tripGateway,
       TripMemoriesGateway memoriesGateway,

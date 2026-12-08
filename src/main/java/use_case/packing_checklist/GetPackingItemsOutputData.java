@@ -5,10 +5,19 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * Result of the Get Packing Items use case, passed from the interactor to the
+ * presenter.
+ */
 public class GetPackingItemsOutputData {
 
     private final List<PackingItem> items;
 
+    /**
+     * Creates the output data.
+     *
+     * @param items the packing items
+     */
     public GetPackingItemsOutputData(List<PackingItem> items) {
         this.items = new ArrayList<>();
 
@@ -23,6 +32,11 @@ public class GetPackingItemsOutputData {
         }
     }
 
+    /**
+     * Returns the items.
+     *
+     * @return the items
+     */
     public List<PackingItem> getItems() {
         List<PackingItem> result = new ArrayList<>();
 

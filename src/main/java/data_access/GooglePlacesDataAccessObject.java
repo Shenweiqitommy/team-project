@@ -15,6 +15,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+/**
+ * Searches for things to do with the Google Places API (New). Adapter for
+ * {@link use_case.activity_recommendation.PlacesGateway}.
+ */
 public class GooglePlacesDataAccessObject
         implements PlacesGateway {
 
@@ -33,10 +37,19 @@ public class GooglePlacesDataAccessObject
     private final HttpClient client;
     private final String apiKey;
 
+    /**
+     * Creates a search that reads the key from the GOOGLE_PLACES_API_KEY
+     * environment variable.
+     */
     public GooglePlacesDataAccessObject() {
         this(System.getenv("GOOGLE_PLACES_API_KEY"));
     }
 
+    /**
+     * Creates a search that uses the given key.
+     *
+     * @param apiKey the Google Places API key
+     */
     public GooglePlacesDataAccessObject(String apiKey) {
 
         if (apiKey == null || apiKey.trim().isEmpty()) {
@@ -52,7 +65,6 @@ public class GooglePlacesDataAccessObject
     }
 
     @Override
-
     public List<RecommendedActivity> searchActivities(
             String destination) {
 

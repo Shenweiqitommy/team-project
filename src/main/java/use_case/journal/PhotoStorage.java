@@ -7,7 +7,13 @@ import java.io.IOException;
  */
 public interface PhotoStorage {
 
-    // Copies the image into app storage and returns the copy's path.
-    // A photo that is already in storage is returned unchanged.
+    /**
+     * Copies an image into app storage. A photo that is already in storage is
+     * returned unchanged.
+     *
+     * @param sourcePath the photo's current path
+     * @return the copy's path
+     * @throws IOException if the photo cannot be copied
+     */
     String store(String sourcePath) throws IOException;
 }

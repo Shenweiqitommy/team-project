@@ -32,14 +32,29 @@ public class Location {
         this.longitude = longitude;
     }
 
+    /**
+     * Returns the name.
+     *
+     * @return the name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns the latitude.
+     *
+     * @return the latitude
+     */
     public double getLatitude() {
         return latitude;
     }
 
+    /**
+     * Returns the longitude.
+     *
+     * @return the longitude
+     */
     public double getLongitude() {
         return longitude;
     }

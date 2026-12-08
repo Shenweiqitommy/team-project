@@ -8,6 +8,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Keeps trips in memory instead of a file. Used in tests and the create trip
+ * demo.
+ */
 public class InMemoryTripDataAccessObject implements TripGateway {
 
     private final Map<String, Trip> trips = new HashMap<>();

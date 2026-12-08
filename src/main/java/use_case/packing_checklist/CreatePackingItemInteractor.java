@@ -6,6 +6,11 @@ import use_case.trip_management.TripGateway;
 
 import java.util.UUID;
 
+/**
+ * Interactor for the Create Packing Item use case: adds an item to a trip's
+ * packing checklist. It checks the input, applies the rules, and reports the
+ * result through the output boundary.
+ */
 public class CreatePackingItemInteractor
         implements CreatePackingItemInputBoundary {
 
@@ -13,6 +18,13 @@ public class CreatePackingItemInteractor
     private final TripGateway tripGateway;
     private final CreatePackingItemOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param packingGateway stores or fetches packing data
+     * @param tripGateway stores or fetches trip data
+     * @param presenter receives the result
+     */
     public CreatePackingItemInteractor(
             PackingGateway packingGateway,
             TripGateway tripGateway,

@@ -13,11 +13,19 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.function.Supplier;
 
+/**
+ * Opens only the activity scheduling screen, for trying the feature on its own.
+ */
 public class ActivitySchedulingDemo {
 
     private static final String DEMO_USER = "demo-user-001";
     private static final String DEMO_TRIP = "demo-trip-activity";
 
+    /**
+     * Opens the activity scheduling demo window.
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {

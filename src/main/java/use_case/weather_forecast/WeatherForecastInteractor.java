@@ -1,11 +1,22 @@
 package use_case.weather_forecast;
 
+/**
+ * Interactor for the Weather Forecast use case: gets a 7-day weather forecast
+ * for a city. It checks the input, applies the rules, and reports the result
+ * through the output boundary.
+ */
 public class WeatherForecastInteractor
         implements WeatherForecastInputBoundary {
 
     private final WeatherForecastGateway gateway;
     private final WeatherForecastOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param gateway the gateway
+     * @param presenter receives the result
+     */
     public WeatherForecastInteractor(
             WeatherForecastGateway gateway,
             WeatherForecastOutputBoundary presenter) {

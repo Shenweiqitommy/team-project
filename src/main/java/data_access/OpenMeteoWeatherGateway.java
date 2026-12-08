@@ -18,6 +18,11 @@ import use_case.weather_forecast.WeatherForecastGateway;
 import use_case.weather_forecast.WeatherForecastOutputData;
 import use_case.weather_forecast.WeatherForecastDay;
 
+/**
+ * Gets forecasts from the Open-Meteo web API, after looking up the city's
+ * coordinates. Adapter for {@link
+ * use_case.weather_forecast.WeatherForecastGateway}.
+ */
 public class OpenMeteoWeatherGateway
         implements WeatherForecastGateway {
 
@@ -27,6 +32,9 @@ public class OpenMeteoWeatherGateway
             .connectTimeout(Duration.ofSeconds(10))
             .build();
 
+    /**
+     * Creates a gateway that calls the public Open-Meteo API.
+     */
     public OpenMeteoWeatherGateway() {
         this("https://geocoding-api.open-meteo.com/v1/search",
                 "https://api.open-meteo.com/v1/forecast");

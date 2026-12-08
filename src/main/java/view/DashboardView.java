@@ -3,9 +3,23 @@ package view;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Home screen after signing in, with a card for each feature and a sign out
+ * button.
+ */
 public class DashboardView extends JPanel {
     private final JLabel welcomeLabel = RoamlyStyle.heading("Welcome to Roamly", 30);
 
+    /**
+     * Builds the screen.
+     *
+     * @param openJournal opens the journal screen
+     * @param openCreateTrip opens the create trip screen
+     * @param openMyTrips opens the my trips screen
+     * @param openCurrency opens the currency screen
+     * @param openWeather opens the weather screen
+     * @param logout signs the user out
+     */
     public DashboardView(
             Runnable openJournal,
             Runnable openCreateTrip,
@@ -119,6 +133,11 @@ public class DashboardView extends JPanel {
         return card;
     }
 
+    /**
+     * Sets the username.
+     *
+     * @param username the new username
+     */
     public void setUsername(String username) {
         welcomeLabel.setText(username.isEmpty() ? "Welcome to Roamly" : "Welcome, " + username);
     }

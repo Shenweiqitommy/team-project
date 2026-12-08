@@ -16,6 +16,10 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
+/**
+ * Screen that shows places to visit at the trip's destination, with photos and
+ * ratings, and lets the user add one as an activity.
+ */
 public class ActivityRecommendationsView extends JPanel
         implements PropertyChangeListener {
 
@@ -52,6 +56,14 @@ public class ActivityRecommendationsView extends JPanel
     private Consumer<RecommendedActivity> addToTrip =
             activity -> {};
 
+    /**
+     * Builds the screen.
+     *
+     * @param controller runs this screen's use case
+     * @param viewModel the view model this screen shows
+     * @param photoService the photo service
+     * @param userIdSupplier gives the signed-in user's ID
+     */
     public ActivityRecommendationsView(
             GetRecommendationsController controller,
             ActivityRecommendationsViewModel viewModel,
@@ -196,10 +208,20 @@ public class ActivityRecommendationsView extends JPanel
     }
 
 
+    /**
+     * Returns the trip ID.
+     *
+     * @return the trip ID
+     */
     public String getTripId() {
         return tripId;
     }
 
+    /**
+     * Sets the trip ID.
+     *
+     * @param tripId the new trip ID
+     */
     public void setTripId(String tripId) {
         if (java.util.Objects.equals(this.tripId, tripId)) {
             return;
@@ -227,6 +249,9 @@ public class ActivityRecommendationsView extends JPanel
         searchField.setEnabled(true);
     }
 
+    /**
+     * Loads recommendations for the current trip's destination.
+     */
     public void openRecommendations() {
         if (tripId == null || tripId.trim().isEmpty()) {
             statusLabel.setText("Please select a trip first.");
@@ -238,6 +263,11 @@ public class ActivityRecommendationsView extends JPanel
         searchRecommendations();
     }
 
+    /**
+     * Sets what happens when the user adds a place to the trip.
+     *
+     * @param callback called with the chosen place
+     */
     public void setAddToTrip(
             Consumer<RecommendedActivity> callback) {
 

@@ -1,10 +1,21 @@
 package use_case.currency_conversion;
 
+/**
+ * Interactor for the Convert Currency use case: converts an amount from
+ * Canadian dollars to another currency at the live rate. It checks the input,
+ * applies the rules, and reports the result through the output boundary.
+ */
 public class CurrencyConversionInteractor
         implements CurrencyConversionInputBoundary{
     private final CurrencyConversionGateway gateway;
     private final CurrencyConversionOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param gateway the gateway
+     * @param presenter receives the result
+     */
     public CurrencyConversionInteractor(
             CurrencyConversionGateway gateway,
             CurrencyConversionOutputBoundary presenter){

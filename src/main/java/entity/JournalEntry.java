@@ -18,6 +18,13 @@ public class JournalEntry {
     private final List<String> photoPaths = new ArrayList<>();
     private Location location;
 
+    /**
+     * Creates a journal entry.
+     *
+     * @param tripId the trip's ID
+     * @param date the date
+     * @param text what the user wrote
+     */
     public JournalEntry(String tripId, LocalDate date, String text) {
 
         if (tripId == null || tripId.trim().isEmpty()) {
@@ -37,22 +44,47 @@ public class JournalEntry {
         this.text = text;
     }
 
+    /**
+     * Returns the trip ID.
+     *
+     * @return the trip ID
+     */
     public String getTripId() {
         return tripId;
     }
 
+    /**
+     * Returns the date.
+     *
+     * @return the date
+     */
     public LocalDate getDate() {
         return date;
     }
 
+    /**
+     * Returns the text.
+     *
+     * @return the text
+     */
     public String getText() {
         return text;
     }
 
+    /**
+     * Returns the photo paths.
+     *
+     * @return the photo paths
+     */
     public List<String> getPhotoPaths() {
         return new ArrayList<>(photoPaths);
     }
 
+    /**
+     * Attaches a photo to the entry. An entry holds at most 3 photos.
+     *
+     * @param photoPath the stored photo's path
+     */
     public void addPhotoPath(String photoPath) {
 
         if (photoPaths.size() >= MAX_PHOTOS) {
@@ -70,6 +102,11 @@ public class JournalEntry {
         return location;
     }
 
+    /**
+     * Sets the location.
+     *
+     * @param location the new location
+     */
     public void setLocation(Location location) {
         this.location = location;
     }

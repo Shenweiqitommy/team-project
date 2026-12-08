@@ -7,6 +7,9 @@ import use_case.register.RegisterDataAccessInterface;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Keeps user accounts in memory instead of a file, for tests.
+ */
 public class InMemoryUserDataAccessObject
         implements LoginDataAccessInterface,
                     RegisterDataAccessInterface {

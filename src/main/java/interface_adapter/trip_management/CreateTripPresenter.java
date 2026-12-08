@@ -3,11 +3,20 @@ package interface_adapter.trip_management;
 import use_case.trip_management.CreateTripOutputBoundary;
 import use_case.trip_management.CreateTripOutputData;
 
+/**
+ * Presenter for the Create Trip use case. Copies the result or error into the
+ * view model so the screen can update.
+ */
 public class CreateTripPresenter
         implements CreateTripOutputBoundary {
 
     private final CreateTripViewModel viewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param viewModel the view model to update
+     */
     public CreateTripPresenter(CreateTripViewModel viewModel) {
         this.viewModel = viewModel;
     }

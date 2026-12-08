@@ -5,11 +5,20 @@ import use_case.journal.ExportJournalOutputData;
 
 import java.io.File;
 
+/**
+ * Presenter for the Export Trip Journal use case. Copies the result or error
+ * into the view model so the screen can update.
+ */
 public class ExportJournalPresenter
         implements ExportJournalOutputBoundary {
 
     private final JournalViewModel viewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param viewModel the view model to update
+     */
     public ExportJournalPresenter(JournalViewModel viewModel) {
         this.viewModel = viewModel;
     }

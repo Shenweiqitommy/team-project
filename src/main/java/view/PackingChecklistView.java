@@ -12,6 +12,10 @@ import java.beans.PropertyChangeListener;
 import java.util.List;
 import java.util.function.Supplier;
 
+/**
+ * Screen that shows a trip's packing checklist and progress, and lets the user
+ * add, edit, tick off and delete items.
+ */
 public class PackingChecklistView extends JPanel
         implements PropertyChangeListener {
 
@@ -41,6 +45,17 @@ public class PackingChecklistView extends JPanel
     private final ProgressRing progressRing = new ProgressRing();
 
 
+    /**
+     * Builds the screen.
+     *
+     * @param createController runs the create use case
+     * @param getController runs the get use case
+     * @param updateController runs the update use case
+     * @param deleteController runs the delete use case
+     * @param viewModel the view model this screen shows
+     * @param userIdSupplier gives the signed-in user's ID
+     * @param initialTripId the trip to show first, or null
+     */
     public PackingChecklistView(
             CreatePackingItemController createController,
             GetPackingItemsController getController,
@@ -172,12 +187,22 @@ public class PackingChecklistView extends JPanel
         }
     }
 
+    /**
+     * Sets the toggle status controller.
+     *
+     * @param controller the new toggle status controller
+     */
     public void setToggleStatusController(
         TogglePackingStatusController controller) {
         this.toggleStatusController =
             java.util.Objects.requireNonNull(controller);
     }
 
+    /**
+     * Sets the trip ID.
+     *
+     * @param tripId the new trip ID
+     */
     public void setTripId(String tripId) {
         this.tripId = tripId;
         updateProgress(java.util.Collections.emptyList());
@@ -192,6 +217,9 @@ public class PackingChecklistView extends JPanel
         }
     }
 
+    /**
+     * Reloads the current trip's packing checklist.
+     */
     public void refreshItems() {
         String userId = userIdSupplier.get();
 

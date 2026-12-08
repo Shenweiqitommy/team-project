@@ -12,8 +12,16 @@ import view.WeatherForecastView;
 
 import javax.swing.*;
 
+/**
+ * Opens only the weather forecast screen, for trying the feature on its own.
+ */
 public class WeatherForecastDemo {
 
+    /**
+     * Opens the weather forecast demo window.
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
 
         SwingUtilities.invokeLater(() -> {

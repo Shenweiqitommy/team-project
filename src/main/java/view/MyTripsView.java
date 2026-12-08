@@ -18,6 +18,10 @@ import java.util.Date;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
+/**
+ * My Trips screen: a list of the user's trips with buttons for packing,
+ * activities, the journal, editing and deleting.
+ */
 public class MyTripsView extends JPanel
         implements PropertyChangeListener {
 
@@ -44,6 +48,16 @@ public class MyTripsView extends JPanel
     private final DateTimeFormatter dateFormatter =
             DateTimeFormatter.ofPattern("MMM d, yyyy");
 
+    /**
+     * Builds the screen.
+     *
+     * @param controller runs this screen's use case
+     * @param deleteController runs the delete use case
+     * @param updateController runs the update use case
+     * @param viewModel the view model this screen shows
+     * @param userIdSupplier gives the signed-in user's ID
+     * @param openPackingChecklist opens the packing checklist screen
+     */
     public MyTripsView(
             GetTripsController controller,
             DeleteTripController deleteController,
@@ -104,27 +118,52 @@ public class MyTripsView extends JPanel
         add(statusLabel, BorderLayout.SOUTH);
     }
 
+    /**
+     * Sets what happens when the user opens the create trip screen.
+     *
+     * @param callback what to run
+     */
     public void setOpenCreateTrip(Runnable callback) {
         this.openCreateTrip =
                 java.util.Objects.requireNonNull(callback);
         newTripButton.setVisible(true);
     }
 
+    /**
+     * Sets what happens when the user opens a trip's packing checklist.
+     *
+     * @param callback called with the trip's ID
+     */
     public void setOpenPackingChecklist(Consumer<String> callback) {
         this.openPackingChecklist =
                 java.util.Objects.requireNonNull(callback);
     }
 
+    /**
+     * Sets what happens when the user opens a trip's activities.
+     *
+     * @param callback called with the trip
+     */
     public void setOpenActivities(Consumer<Trip> callback) {
         this.openActivities =
                 java.util.Objects.requireNonNull(callback);
     }
 
+    /**
+     * Sets what happens when the user opens a trip's journal.
+     *
+     * @param callback called with the trip
+     */
     public void setOpenJournal(Consumer<Trip> callback) {
         this.openJournal =
                 java.util.Objects.requireNonNull(callback);
     }
 
+    /**
+     * Shows a message above the trip list.
+     *
+     * @param message the message to show
+     */
     public void showNotice(String message) {
         if (viewModel.getError().isEmpty()) {
             statusLabel.setForeground(RoamlyStyle.SUCCESS);
@@ -132,10 +171,16 @@ public class MyTripsView extends JPanel
         }
     }
 
+    /**
+     * Hides the message above the trip list.
+     */
     public void clearNotice() {
         statusLabel.setText(" ");
     }
 
+    /**
+     * Reloads the user's trips.
+     */
     public void refreshTrips() {
         String userId = userIdSupplier.get();
 

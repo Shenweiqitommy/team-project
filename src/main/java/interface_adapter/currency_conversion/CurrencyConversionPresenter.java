@@ -3,11 +3,20 @@ package interface_adapter.currency_conversion;
 import use_case.currency_conversion.CurrencyConversionOutputBoundary;
 import use_case.currency_conversion.CurrencyConversionOutputData;
 
+/**
+ * Presenter for the Convert Currency use case. Copies the result or error into
+ * the view model so the screen can update.
+ */
 public class CurrencyConversionPresenter
         implements CurrencyConversionOutputBoundary {
 
     private final CurrencyConversionViewModel viewModel;
 
+    /**
+     * Creates the presenter.
+     *
+     * @param viewModel the view model to update
+     */
     public CurrencyConversionPresenter(
             CurrencyConversionViewModel viewModel){
         this.viewModel = viewModel;

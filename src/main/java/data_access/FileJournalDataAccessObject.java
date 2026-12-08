@@ -28,6 +28,12 @@ public class FileJournalDataAccessObject implements JournalGateway, TripMemories
     // Keyed by tripId + date, since a trip has at most one entry per date.
     private final Map<String, JournalEntry> entries = new LinkedHashMap<>();
 
+    /**
+     * Creates the data access object and loads anything already saved in the
+     * file.
+     *
+     * @param jsonFile the JSON file to read and write
+     */
     public FileJournalDataAccessObject(Path jsonFile) {
         this.jsonFile = jsonFile;
 

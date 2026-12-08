@@ -2,6 +2,9 @@ package entity;
 
 import java.time.LocalDate;
 
+/**
+ * A trip that belongs to one user, with a destination and start and end dates.
+ */
 public class Trip {
 
     private final String tripId;
@@ -10,6 +13,15 @@ public class Trip {
     private LocalDate startDate;
     private LocalDate endDate;
 
+    /**
+     * Creates a trip.
+     *
+     * @param tripId the trip's ID
+     * @param userId the user's ID
+     * @param destination where the trip goes
+     * @param startDate the first day of the trip
+     * @param endDate the last day of the trip
+     */
     public Trip(String tripId, String userId,
                 String destination, LocalDate startDate,
                 LocalDate endDate) {
@@ -41,22 +53,47 @@ public class Trip {
         this.endDate = endDate;
     }
 
+    /**
+     * Returns the trip ID.
+     *
+     * @return the trip ID
+     */
     public String getTripId() {
         return tripId;
     }
 
+    /**
+     * Returns the user ID.
+     *
+     * @return the user ID
+     */
     public String getUserId() {
         return userId;
     }
 
+    /**
+     * Returns the destination.
+     *
+     * @return the destination
+     */
     public String getDestination() {
         return destination;
     }
 
+    /**
+     * Returns the start date.
+     *
+     * @return the start date
+     */
     public LocalDate getStartDate() {
         return startDate;
     }
 
+    /**
+     * Returns the end date.
+     *
+     * @return the end date
+     */
     public LocalDate getEndDate() {
         return endDate;
     }

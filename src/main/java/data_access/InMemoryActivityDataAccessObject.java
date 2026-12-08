@@ -9,6 +9,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Keeps activities in memory instead of a file. Used in tests.
+ */
 public class InMemoryActivityDataAccessObject
         implements ActivityGateway {
 

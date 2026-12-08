@@ -14,6 +14,12 @@ public class SearchLocationInteractor
     private final MapGateway mapGateway;
     private final SearchLocationOutputBoundary presenter;
 
+    /**
+     * Creates the interactor with the gateways and presenter it uses.
+     *
+     * @param mapGateway stores or fetches map data
+     * @param presenter receives the result
+     */
     public SearchLocationInteractor(
             MapGateway mapGateway,
             SearchLocationOutputBoundary presenter) {

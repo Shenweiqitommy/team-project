@@ -12,6 +12,14 @@ import java.util.List;
  */
 public interface JournalExporter {
 
-    // Writes the entries, in the order given, to the file, replacing it if it exists.
+    /**
+     * Writes the entries, in the order given, to a file, replacing the file if
+     * it exists.
+     *
+     * @param trip the trip the journal belongs to
+     * @param entries the entries to write
+     * @param destinationPath where to write the file
+     * @throws IOException if the file cannot be written
+     */
     void export(Trip trip, List<JournalEntry> entries, String destinationPath) throws IOException;
 }
