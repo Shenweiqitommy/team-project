@@ -478,17 +478,15 @@ Every trip stores its owner's user ID. Each interactor checks that the signed-in
 
 ### API keys
 
-Two features need a free API key. Never commit a key to the repository. Set each key as an environment variable, then restart your editor or terminal. On Windows PowerShell:
+Journal location search (Use Case 2) works out of the box: the app includes a shared free Geoapify key. To use your own instead, set `GEOAPIFY_API_KEY` (get one at https://myprojects.geoapify.com).
+
+Activity recommendations (Use Case 14) need a Google Places key, which is not included. Create one in the Google Cloud console with the Places API (New) enabled, set it as an environment variable, then restart your editor or terminal. On Windows PowerShell:
 
 ```powershell
-setx GEOAPIFY_API_KEY "your-geoapify-key"
 setx GOOGLE_PLACES_API_KEY "your-google-places-key"
 ```
 
-- `GEOAPIFY_API_KEY` turns on journal location search (Use Case 2). Get one at https://myprojects.geoapify.com.
-- `GOOGLE_PLACES_API_KEY` turns on activity recommendations (Use Case 14). Create one in the Google Cloud console with the Places API (New) enabled.
-
-Without a key the app still runs; only that feature shows a message saying it is unavailable.
+Without that key the app still runs; only recommendations show a message saying they are unavailable.
 
 ### Running the application
 
@@ -504,7 +502,7 @@ mvn test
 
 The standard tests use local HTTP fixtures instead of the real APIs, so they run without internet access or keys. GitHub Actions runs `mvn clean verify` on every push and pull request.
 
-To also check the live APIs (needs internet; set `GEOAPIFY_API_KEY` to include the map check):
+To also check the live APIs (needs internet; the map check runs only when `GEOAPIFY_API_KEY` is set):
 
 ```bash
 mvn "-Dtest=*GatewayIT" test
